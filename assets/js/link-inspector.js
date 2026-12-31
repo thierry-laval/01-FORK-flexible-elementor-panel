@@ -8,6 +8,8 @@
     let observedDocument = null;
     let activeFilter = 'issues';
     let searchTerm = '';
+    const expandedItems = new Set();
+    const itemKey = item => [item.id, item.href, item.label].join('|');
     const text = value => String(value || '').replace(/\s+/g, ' ').trim();
     const decode = value => { try { return decodeURIComponent(value); } catch (_) { return value; } };
     const widgetFor = node => node.closest('.elementor-element[data-id]');
@@ -158,7 +160,9 @@
         row.append(name, destination, badge, source, hint);
         const details = document.createElement('div');
         details.className = 'fep-li-details';
-        details.hidden = true;
+        const key = itemKey(item);
+        details.hidden = !expandedItems.has(key);
+        row.setAttribute('aria-expanded', details.hidden ? 'false' : 'true');
         const locationTitle = document.createElement('strong');
         locationTitle.textContent = labels.location || 'Emplacement dans la structure Elementor';
         const location = document.createElement('p');
@@ -189,10 +193,12 @@
         feedback.className = 'fep-li-feedback';
         details.append(locationTitle, location, destinationTitle, exactDestination, actions, feedback);
         row.addEventListener('click', () => {
-            const expanded = !details.hidden;
-            details.hidden = expanded;
-            row.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-            hint.textContent = expanded ? (labels.openDetails || 'Cliquez pour afficher où se trouve cet élément et les actions disponibles.') : (labels.closeDetails || 'Détails affichés. Cliquez pour les masquer.');
+            const shouldOpen = details.hidden;
+            details.hidden = !shouldOpen;
+            if (shouldOpen) expandedItems.add(key);
+            else expandedItems.delete(key);
+            row.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+            hint.textContent = shouldOpen ? (labels.closeDetails || 'Détails affichés. Cliquez pour les masquer.') : (labels.openDetails || 'Cliquez pour afficher où se trouve cet élément et les actions disponibles.');
         });
         card.append(row, details);
         return card;
