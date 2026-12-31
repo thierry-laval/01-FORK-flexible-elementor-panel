@@ -78,7 +78,7 @@
             }
         });
         destinations.forEach(group => {
-            if (group.length > 1) group.forEach(item => { item.duplicate = true; });
+            if (group.length > 1) group.forEach(item => { item.sharedCount = group.length; });
         });
         return results;
     }
@@ -91,11 +91,21 @@
         return [labels.valid || 'Lien détecté', 'is-neutral'];
     }
     function selectWidget(item) {
+        if (/session (a|has) expir[ée]e?/i.test(document.body?.innerText || '')) {
+            const notice = document.createElement('p');
+            notice.className = 'fep-li-notice';
+            notice.textContent = labels.sessionExpired || 'Reconnectez-vous à WordPress puis rechargez Elementor pour sélectionner un widget.';
+            panel?.querySelector('.fep-li-results')?.prepend(notice);
+            return;
+        }
         const container = window.elementor?.getContainer?.(item.id);
         if (container && window.$e?.run) {
             try { window.$e.run('document/elements/select', { container }); return; } catch (_) {}
         }
-        item.widget?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+        if (item.widget) {
+            item.widget.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+            item.widget.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: item.widget.ownerDocument.defaultView }));
+        }
     }
     function close() { previewObserver?.disconnect(); previewObserver = null; observedDocument = null; panel?.remove(); panel = null; }
     function render() {
@@ -112,6 +122,8 @@
             }
         }
         const items = scan(doc);
+        const help = panel.querySelector('.fep-li-help');
+        if (help) help.textContent = labels.help || 'Cliquez sur une ligne pour retrouver le widget dans Elementor. Les destinations partagées ne sont pas forcément des erreurs.';
         panel.querySelector('.fep-li-summary').textContent =
             items.length + ' ' + (labels.linksFound || 'liens trouvés') + ' · ' +
             items.filter(item => item.issue).length + ' ' + (labels.errors || 'problèmes') + ' · ' +
@@ -157,6 +169,9 @@
         closeButton.textContent = '×';
         closeButton.addEventListener('click', close);
         header.append(title, closeButton);
+        const help = document.createElement('p');
+        help.className = 'fep-li-help';
+        help.textContent = labels.help || 'Cliquez sur une ligne pour retrouver le widget dans Elementor. Les destinations partagées ne sont pas forcément des erreurs.';
         const summary = document.createElement('p');
         summary.className = 'fep-li-summary';
         summary.textContent = labels.scanning || 'Analyse de la page…';
@@ -167,7 +182,7 @@
         refresh.addEventListener('click', render);
         const results = document.createElement('div');
         results.className = 'fep-li-results';
-        panel.append(header, summary, refresh, results);
+        panel.append(header, help, summary, refresh, results);
         document.body.append(panel);
         render();
     }
