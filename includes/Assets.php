@@ -160,6 +160,33 @@ final class Assets
 		wp_enqueue_script('fep-editor');
 		wp_enqueue_style('fep-hub', FEP_URL . 'assets/css/fep-hub.css', ['fep-editor'], self::ASSET_VERSION);
 		wp_enqueue_script('fep-hub', FEP_URL . 'assets/js/fep-hub.js', ['fep-editor'], self::ASSET_VERSION, true);
+		if (!empty($modules['links'])) {
+			wp_enqueue_style('fep-link-inspector', FEP_URL . 'assets/css/link-inspector.css', ['fep-editor'], self::ASSET_VERSION);
+			wp_register_script('fep-link-inspector', FEP_URL . 'assets/js/link-inspector.js', ['fep-editor'], self::ASSET_VERSION, true);
+			wp_localize_script('fep-link-inspector', 'fepLinkInspector', [
+				'title' => __('Link inspector', 'flexible-elementor-panel'),
+				'close' => __('Close', 'flexible-elementor-panel'),
+				'refresh' => __('Refresh', 'flexible-elementor-panel'),
+				'scanning' => __('Scanning the page…', 'flexible-elementor-panel'),
+				'linksFound' => __('links found', 'flexible-elementor-panel'),
+				'errors' => __('issues', 'flexible-elementor-panel'),
+				'duplicates' => __('repeated destinations', 'flexible-elementor-panel'),
+				'empty' => __('Missing destination', 'flexible-elementor-panel'),
+				'missingAnchor' => __('Missing anchor', 'flexible-elementor-panel'),
+				'duplicate' => __('Repeated destination', 'flexible-elementor-panel'),
+				'external' => __('External link', 'flexible-elementor-panel'),
+				'anchor' => __('Page anchor', 'flexible-elementor-panel'),
+				'valid' => __('Link detected', 'flexible-elementor-panel'),
+				'noLinks' => __('No links detected on this page.', 'flexible-elementor-panel'),
+				'noDestination' => __('No destination', 'flexible-elementor-panel'),
+				'previewUnavailable' => __('Preview unavailable.', 'flexible-elementor-panel'),
+				'unknownWidget' => __('Unknown element', 'flexible-elementor-panel'),
+				'noLabel' => __('Unlabelled link', 'flexible-elementor-panel'),
+				'unnamedButton' => __('Unlabelled button', 'flexible-elementor-panel'),
+			]);
+			wp_enqueue_script('fep-link-inspector');
+		}
+
 		$language = substr(determine_locale(), 0, 2);
 		$prefix = in_array($language, ['fr', 'de', 'es', 'it'], true) ? $language . '/' : '';
 		wp_localize_script('fep-hub', 'fepHubConfig', [
