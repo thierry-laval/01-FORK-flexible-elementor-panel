@@ -151,6 +151,19 @@
         const help = document.createElement('p');
         help.className = 'fep-li-help';
         help.textContent = labels.help || 'Les anomalies sont séparées des destinations communes. Cliquez sur un lien pour retrouver son widget dans Elementor.';
+        const guide = document.createElement('div');
+        guide.className = 'fep-li-guide';
+        const guideTitle = document.createElement('strong');
+        guideTitle.textContent = labels.guideTitle || 'Comment lire les résultats';
+        const guideText = document.createElement('p');
+        guideText.textContent = labels.guideText || 'Liens analysés : chaque lien trouvé dans un widget de la page. Anomalies : liens sans adresse ou liens vers une ancre absente. Destinations communes : une même adresse utilisée à plusieurs endroits. Ce dernier cas est informatif, pas une erreur.';
+        const filterHelp = document.createElement('ul');
+        [
+            labels.issuesHelp || 'À corriger — affiche uniquement les liens qui semblent cassés ou incomplets.',
+            labels.allHelp || 'Tous les liens — affiche chaque lien détecté, avec son adresse et le widget qui le contient.',
+            labels.sharedHelp || 'Destinations communes — regroupe les adresses utilisées plusieurs fois et montre les widgets concernés.'
+        ].forEach(value => { const li = document.createElement('li'); li.textContent = value; filterHelp.append(li); });
+        guide.append(guideTitle, guideText, filterHelp);
         const summary = document.createElement('p');
         summary.className = 'fep-li-summary';
         summary.textContent = labels.scanning || 'Analyse de la page…';
@@ -162,7 +175,7 @@
         const filters = document.createElement('nav'); filters.className = 'fep-li-filters'; filters.setAttribute('aria-label', labels.filtersLabel || 'Filtrer les liens');
         [['issues', labels.issuesTab || 'À corriger'], ['all', labels.allTab || 'Tous les liens'], ['shared', labels.sharedTab || 'Destinations communes']].forEach(([id, label]) => { const button = makeButton(label, 'fep-li-filter', () => { activeFilter = id; render(); }); button.dataset.fepLiFilter = id; filters.append(button); });
         const search = document.createElement('input'); search.className = 'fep-li-search'; search.type = 'search'; search.placeholder = labels.search || 'Rechercher un lien, une destination ou un widget'; search.setAttribute('aria-label', search.placeholder); search.addEventListener('input', () => { searchTerm = search.value; render(); });
-        const results = document.createElement('div'); results.className = 'fep-li-results'; panel.append(header, help, summary, filters, search, refresh, results);
+        const results = document.createElement('div'); results.className = 'fep-li-results'; panel.append(header, help, guide, summary, filters, search, refresh, results);
         document.body.append(panel);
         render();
     }
