@@ -255,13 +255,36 @@
         closeButton.textContent = '×';
         closeButton.addEventListener('click', close);
         header.append(titleWrap, closeButton);
+        // Drag the floating inspector by its header without interfering with controls.
+        header.addEventListener('pointerdown', event => {
+            if (event.target.closest('button')) return;
+            const rect = panel.getBoundingClientRect();
+            const offsetX = event.clientX - rect.left;
+            const offsetY = event.clientY - rect.top;
+            header.setPointerCapture?.(event.pointerId);
+            const move = moveEvent => {
+                panel.style.left = Math.max(0, Math.min(window.innerWidth - panel.offsetWidth, moveEvent.clientX - offsetX)) + 'px';
+                panel.style.top = Math.max(0, Math.min(window.innerHeight - 80, moveEvent.clientY - offsetY)) + 'px';
+                panel.style.right = 'auto';
+            };
+            const stop = () => {
+                header.removeEventListener('pointermove', move);
+                header.removeEventListener('pointerup', stop);
+                header.removeEventListener('pointercancel', stop);
+            };
+            header.addEventListener('pointermove', move);
+            header.addEventListener('pointerup', stop);
+            header.addEventListener('pointercancel', stop);
+        });
         const help = document.createElement('p');
         help.className = 'fep-li-help';
         help.textContent = labels.help || 'Les anomalies sont séparées des destinations communes. Cliquez sur un lien pour retrouver son widget dans Elementor.';
-        const guide = document.createElement('div');
+        const guide = document.createElement('details');
         guide.className = 'fep-li-guide';
-        const guideTitle = document.createElement('strong');
-        guideTitle.textContent = labels.guideTitle || 'Comment lire les résultats';
+        const guideTitle = document.createElement('summary');
+        guideTitle.textContent = labels.guideTitle || 'Comprendre les résultats';
+        const guideContent = document.createElement('div');
+        guideContent.className = 'fep-li-guide-content';
         const guideText = document.createElement('p');
         guideText.textContent = labels.guideText || 'Liens analysés : chaque lien trouvé dans un widget de la page. Anomalies : liens sans adresse ou liens vers une ancre absente. Destinations communes : une même adresse utilisée à plusieurs endroits. Ce dernier cas est informatif, pas une erreur.';
         const filterHelp = document.createElement('ul');
@@ -270,7 +293,8 @@
             labels.allHelp || 'Tous les liens — affiche chaque lien détecté, avec son adresse et le widget qui le contient.',
             labels.sharedHelp || 'Destinations communes — regroupe les adresses utilisées plusieurs fois et montre les widgets concernés.'
         ].forEach(value => { const li = document.createElement('li'); li.textContent = value; filterHelp.append(li); });
-        guide.append(guideTitle, guideText, filterHelp);
+        guideContent.append(guideText, filterHelp);
+        guide.append(guideTitle, guideContent);
         const summary = document.createElement('p');
         summary.className = 'fep-li-summary';
         summary.textContent = labels.scanning || 'Analyse de la page…';
