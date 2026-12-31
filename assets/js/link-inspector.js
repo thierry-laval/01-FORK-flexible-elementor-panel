@@ -6,6 +6,8 @@
     let refreshFrame = 0;
     let previewObserver = null;
     let observedDocument = null;
+    let activeFilter = 'issues';
+    let searchTerm = '';
     const text = value => String(value || '').replace(/\s+/g, ' ').trim();
     const decode = value => { try { return decodeURIComponent(value); } catch (_) { return value; } };
     const widgetFor = node => node.closest('.elementor-element[data-id]');
@@ -77,15 +79,15 @@
                 });
             }
         });
-        destinations.forEach(group => {
-            if (group.length > 1) group.forEach(item => { item.sharedCount = group.length; });
+        destinations.forEach((group, href) => {
+            if (group.length > 1) group.forEach(item => { item.sharedCount = group.length; item.sharedHref = href; });
         });
         return results;
     }
     function status(item) {
         if (item.issue === 'empty') return [labels.empty || 'Destination manquante', 'is-error'];
         if (item.issue === 'missing-anchor') return [labels.missingAnchor || 'Ancre inexistante', 'is-error'];
-        if (item.duplicate) return [labels.duplicate || 'Destination répétée', 'is-warning'];
+        if (item.sharedCount) return [(labels.sharedDestination || 'Destination commune') + ' · ' + item.sharedCount, 'is-shared'];
         if (item.kind === 'external') return [labels.external || 'Lien externe', 'is-neutral'];
         if (item.kind === 'anchor') return [labels.anchor || 'Ancre locale', 'is-neutral'];
         return [labels.valid || 'Lien détecté', 'is-neutral'];
@@ -108,6 +110,8 @@
         }
     }
     function close() { previewObserver?.disconnect(); previewObserver = null; observedDocument = null; panel?.remove(); panel = null; }
+    function makeButton(label, className, handler) { const button = document.createElement('button'); button.type = 'button'; button.className = className; button.textContent = label; button.addEventListener('click', handler); return button; }
+    function createItem(item) { const info = status(item), row = document.createElement('button'); row.type = 'button'; row.className = 'fep-li-item'; const name = document.createElement('span'); name.className = 'fep-li-name'; name.textContent = item.label; const destination = document.createElement('span'); destination.className = 'fep-li-destination'; destination.textContent = item.href || labels.noDestination || 'Aucune destination'; const badge = document.createElement('span'); badge.className = 'fep-li-status ' + info[1]; badge.textContent = info[0]; const source = document.createElement('span'); source.className = 'fep-li-widget'; source.textContent = item.widgetLabel; row.append(name, destination, badge, source); row.addEventListener('click', () => selectWidget(item)); return row; }
     function render() {
         if (!panel) return;
         const doc = document.getElementById('elementor-preview-iframe')?.contentDocument;
@@ -122,35 +126,16 @@
             }
         }
         const items = scan(doc);
-        const help = panel.querySelector('.fep-li-help');
-        if (help) help.textContent = labels.help || 'Cliquez sur une ligne pour retrouver le widget dans Elementor. Les destinations partagées ne sont pas forcément des erreurs.';
-        panel.querySelector('.fep-li-summary').textContent =
-            items.length + ' ' + (labels.linksFound || 'liens trouvés') + ' · ' +
-            items.filter(item => item.issue).length + ' ' + (labels.errors || 'problèmes') + ' · ' +
-            items.filter(item => item.duplicate).length + ' ' + (labels.duplicates || 'répétitions');
-        results.replaceChildren();
-        if (!items.length) { results.textContent = labels.noLinks || 'Aucun lien détecté dans cette page.'; return; }
-        items.forEach(item => {
-            const info = status(item);
-            const row = document.createElement('button');
-            row.type = 'button';
-            row.className = 'fep-li-item';
-            const name = document.createElement('span');
-            name.className = 'fep-li-name';
-            name.textContent = item.label;
-            const destination = document.createElement('span');
-            destination.className = 'fep-li-destination';
-            destination.textContent = item.href || labels.noDestination || 'Aucune destination';
-            const badge = document.createElement('span');
-            badge.className = 'fep-li-status ' + info[1];
-            badge.textContent = info[0];
-            const source = document.createElement('span');
-            source.className = 'fep-li-widget';
-            source.textContent = item.widgetLabel;
-            row.append(name, destination, badge, source);
-            row.addEventListener('click', () => selectWidget(item));
-            results.append(row);
-        });
+        const issues = items.filter(item => item.issue);
+        const groups = new Map();
+        items.filter(item => item.sharedCount).forEach(item => { if (!groups.has(item.sharedHref)) groups.set(item.sharedHref, []); groups.get(item.sharedHref).push(item); });
+        panel.querySelector('.fep-li-summary').textContent = items.length + ' ' + (labels.linksFound || 'liens analysés') + ' · ' + issues.length + ' ' + (labels.errors || 'anomalies') + ' · ' + groups.size + ' ' + (labels.sharedGroups || 'destinations communes');
+        panel.querySelectorAll('[data-fep-li-filter]').forEach(button => { const selected = button.dataset.fepLiFilter === activeFilter; button.classList.toggle('is-active', selected); button.setAttribute('aria-pressed', selected ? 'true' : 'false'); });
+        results.replaceChildren(); const term = searchTerm.toLocaleLowerCase();
+        if (activeFilter === 'shared') { const shown = [...groups.entries()].filter(([href, group]) => !term || [href, ...group.map(item => item.label + ' ' + item.widgetLabel)].join(' ').toLocaleLowerCase().includes(term)); if (!shown.length) { results.textContent = labels.noShared || 'Aucune destination commune trouvée.'; return; } shown.forEach(([href, group]) => { const section = document.createElement('section'); section.className = 'fep-li-group'; const heading = document.createElement('strong'); heading.textContent = group.length + ' ' + (labels.uses || 'utilisations de cette destination'); const destination = document.createElement('p'); destination.className = 'fep-li-destination'; destination.textContent = href; section.append(heading, destination); group.forEach(item => section.append(createItem(item))); results.append(section); }); return; }
+        const visible = items.filter(item => (activeFilter !== 'issues' || !!item.issue) && (!term || [item.label, item.href, item.widgetLabel].join(' ').toLocaleLowerCase().includes(term)));
+        if (!visible.length) { results.textContent = activeFilter === 'issues' ? (labels.noIssues || 'Aucune anomalie détectée. Les destinations communes ne sont pas des erreurs.') : (labels.noMatches || 'Aucun lien ne correspond à cette recherche.'); return; }
+        visible.forEach(item => results.append(createItem(item)));
     }
     function toggle() {
         if (panel) { close(); return; }
@@ -160,18 +145,19 @@
         panel.setAttribute('aria-label', labels.title || 'Inspecteur des liens');
         const header = document.createElement('header');
         header.className = 'fep-li-header';
-        const title = document.createElement('strong');
-        title.textContent = labels.title || 'Inspecteur des liens';
+        const titleWrap = document.createElement('span'); titleWrap.className = 'fep-li-title';
+        const icon = document.createElement('span'); icon.className = 'dashicons dashicons-link'; icon.setAttribute('aria-hidden', 'true');
+        const title = document.createElement('strong'); title.textContent = labels.title || 'Inspecteur des liens'; titleWrap.append(icon, title);
         const closeButton = document.createElement('button');
         closeButton.type = 'button';
         closeButton.className = 'fep-li-close';
         closeButton.setAttribute('aria-label', labels.close || 'Fermer');
         closeButton.textContent = '×';
         closeButton.addEventListener('click', close);
-        header.append(title, closeButton);
+        header.append(titleWrap, closeButton);
         const help = document.createElement('p');
         help.className = 'fep-li-help';
-        help.textContent = labels.help || 'Cliquez sur une ligne pour retrouver le widget dans Elementor. Les destinations partagées ne sont pas forcément des erreurs.';
+        help.textContent = labels.help || 'Les anomalies sont séparées des destinations communes. Cliquez sur un lien pour retrouver son widget dans Elementor.';
         const summary = document.createElement('p');
         summary.className = 'fep-li-summary';
         summary.textContent = labels.scanning || 'Analyse de la page…';
@@ -180,9 +166,10 @@
         refresh.className = 'fep-li-refresh';
         refresh.textContent = labels.refresh || 'Actualiser';
         refresh.addEventListener('click', render);
-        const results = document.createElement('div');
-        results.className = 'fep-li-results';
-        panel.append(header, help, summary, refresh, results);
+        const filters = document.createElement('nav'); filters.className = 'fep-li-filters'; filters.setAttribute('aria-label', labels.filtersLabel || 'Filtrer les liens');
+        [['issues', labels.issuesTab || 'À corriger'], ['all', labels.allTab || 'Tous les liens'], ['shared', labels.sharedTab || 'Destinations communes']].forEach(([id, label]) => { const button = makeButton(label, 'fep-li-filter', () => { activeFilter = id; render(); }); button.dataset.fepLiFilter = id; filters.append(button); });
+        const search = document.createElement('input'); search.className = 'fep-li-search'; search.type = 'search'; search.placeholder = labels.search || 'Rechercher un lien, une destination ou un widget'; search.setAttribute('aria-label', search.placeholder); search.addEventListener('input', () => { searchTerm = search.value; render(); });
+        const results = document.createElement('div'); results.className = 'fep-li-results'; panel.append(header, help, summary, filters, search, refresh, results);
         document.body.append(panel);
         render();
     }
