@@ -12,7 +12,7 @@ if (! defined('ABSPATH')) {
 
 final class Assets
 {
-	private const ASSET_VERSION = FEP_VERSION . '.16';
+	private const ASSET_VERSION = FEP_VERSION . '.17';
 
 	public function register(): void
 	{
@@ -179,7 +179,6 @@ final class Assets
                 'sharedHelp' => __('Destinations communes — regroupe les adresses utilisées plusieurs fois et montre les widgets concernés.', 'flexible-elementor-panel'),
 				'sharedDestination' => __('Destination utilisée', 'flexible-elementor-panel'),
 				'sharedGroups' => __('destinations communes', 'flexible-elementor-panel'),
-				'sessionExpired' => __('Reconnectez-vous à WordPress puis rechargez Elementor pour pouvoir sélectionner un widget.', 'flexible-elementor-panel'),
 				'empty' => __('Destination manquante', 'flexible-elementor-panel'),
 				'missingAnchor' => __('Ancre inexistante', 'flexible-elementor-panel'),
 				'duplicate' => __('Destination utilisée plusieurs fois', 'flexible-elementor-panel'),
@@ -197,6 +196,18 @@ final class Assets
 				'noMatches' => __('Aucun lien ne correspond à cette recherche.', 'flexible-elementor-panel'),
 				'uses' => __('utilisations de cette destination', 'flexible-elementor-panel'),
 				'noDestination' => __('Aucune destination', 'flexible-elementor-panel'),
+                'widget' => __('Widget', 'flexible-elementor-panel'),
+                'openDetails' => __('Cliquez pour afficher où se trouve cet élément et les actions disponibles.', 'flexible-elementor-panel'),
+                'closeDetails' => __('Détails affichés. Cliquez pour les masquer.', 'flexible-elementor-panel'),
+                'location' => __('Emplacement dans la structure Elementor', 'flexible-elementor-panel'),
+                'destination' => __('Destination exacte', 'flexible-elementor-panel'),
+                'locate' => __('Repérer dans l’aperçu', 'flexible-elementor-panel'),
+                'select' => __('Sélectionner dans Elementor', 'flexible-elementor-panel'),
+                'openDestination' => __('Ouvrir la destination', 'flexible-elementor-panel'),
+                'highlighted' => __('Élément repéré dans l’aperçu.', 'flexible-elementor-panel'),
+                'cannotLocate' => __('Impossible de repérer cet élément dans l’aperçu.', 'flexible-elementor-panel'),
+                'selected' => __('Demande de sélection envoyée à Elementor.', 'flexible-elementor-panel'),
+                'selectUnavailable' => __('La sélection directe n’est pas disponible pour cet élément. Utilisez « Repérer dans l’aperçu ».', 'flexible-elementor-panel'),
 				'previewUnavailable' => __('Aperçu indisponible.', 'flexible-elementor-panel'),
 				'unknownWidget' => __('Élément inconnu', 'flexible-elementor-panel'),
 				'noLabel' => __('Lien sans intitulé', 'flexible-elementor-panel'),
