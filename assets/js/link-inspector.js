@@ -107,7 +107,7 @@
             previewObserver?.disconnect();
             observedDocument = doc;
             if (window.MutationObserver && doc.body) {
-                previewObserver = new MutationObserver(scheduleRender);
+                previewObserver = new window.MutationObserver(scheduleRender);
                 previewObserver.observe(doc.body, { childList: true, subtree: true, attributes: true, characterData: true });
             }
         }
@@ -177,7 +177,11 @@
         refreshFrame = requestAnimationFrame(render);
     }
     window.FEPLinkInspector = { toggle, close, refresh: render, scan };
-    window.elementor?.on?.('preview:loaded', scheduleRender);
-    window.elementor?.on?.('document:loaded', scheduleRender);
+    function initialize(editor) {
+        editor?.on?.('preview:loaded', scheduleRender);
+        editor?.on?.('document:loaded', scheduleRender);
+    }
+    window.addEventListener('elementor:init', () => initialize(window.elementor), { once: true });
+    if (window.elementor) initialize(window.elementor);
     window.addEventListener('resize', scheduleRender);
 }());
