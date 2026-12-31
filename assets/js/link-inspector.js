@@ -19,11 +19,21 @@
         const content = text(button?.getAttribute('aria-label') || button?.textContent || image?.getAttribute('alt'));
         return type.split('.')[0] + (content ? ' — ' + content.slice(0, 64) : '');
     }
+    function isDisclosureTrigger(anchor) {
+        if (anchor.closest('.elementor-accordion-title, .elementor-tab-title, .elementor-toggle-title, .e-n-accordion-item-title')) return true;
+        const role = (anchor.getAttribute('role') || '').toLowerCase();
+        const controls = anchor.getAttribute('aria-controls');
+        const expanded = anchor.getAttribute('aria-expanded');
+        const widget = widgetFor(anchor);
+        const type = (widget?.getAttribute('data-widget_type') || '').toLowerCase();
+        return role === 'button' && !!(controls || expanded) && /accordion|toggle|tabs?/.test(type);
+    }
     function scan(doc) {
         const results = [];
         const destinations = new Map();
         const linkedWidgets = new Set();
         doc.querySelectorAll('a[href]').forEach(anchor => {
+            if (isDisclosureTrigger(anchor)) return;
             const widget = widgetFor(anchor);
             if (!widget) return;
             const id = widget.getAttribute('data-id') || '';
