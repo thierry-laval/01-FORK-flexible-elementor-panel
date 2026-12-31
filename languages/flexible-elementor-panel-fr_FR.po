@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Flexible Editor Panel 3.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-"
 "elementor-panel\n"
-"POT-Creation-Date: 2026-12-28T07:40:46+00:00\n"
+"POT-Creation-Date: 2026-12-31T13:10:00+00:00\n"
 "PO-Revision-Date: 2026-12-18 10:00+0100\n"
 "Last-Translator: WebMat <contact@webmat.pro>\n"
 "Language-Team: French <contact@webmat.pro>\n"
@@ -1332,3 +1332,238 @@ msgstr ""
 #~ msgstr ""
 #~ "Utilise des poignées colorées au lieu de superpositions pour indiquer les "
 #~ "éléments masqués."
+
+
+#: includes/Modules.php
+msgid "An add-on for the Elementor page builder. Makes the editor panel flexible, draggable, resizable, foldable and adds many productivity features."
+msgstr "Une extension pour le constructeur de pages Elementor. Rend le panneau d’édition flexible, déplaçable, redimensionnable et repliable, et ajoute de nombreuses fonctions de productivité."
+
+
+#: includes/Modules.php
+msgid "Reset FEP preferences for your account only? Your site features and Pro workspaces will be kept."
+msgstr "Réinitialiser uniquement les préférences FEP de votre compte ? Les fonctionnalités du site et les espaces de travail Pro seront conservés."
+
+
+#: includes/Modules.php
+msgid "Edit a page with Elementor and select the FEP logo in the top bar. You can move the panel immediately or start a guided tour."
+msgstr "Modifiez une page avec Elementor, puis sélectionnez le logo FEP dans la barre supérieure. Vous pouvez déplacer immédiatement le panneau ou lancer une visite guidée."
+
+
+#: includes/Modules.php
+msgid "Tell us which feature you use most. A few words help other Elementor users discover FEP and guide what we build next. Thank you!"
+msgstr "Indiquez-nous la fonctionnalité que vous utilisez le plus. Quelques mots aideront les autres utilisateurs d’Elementor à découvrir FEP et guideront nos prochains développements. Merci !"
+
+
+#: includes/Modules.php
+msgid "Choose which tools editors can use. Turning off a feature keeps their preferences. Reload open editors to apply changes."
+msgstr "Choisissez les outils que les éditeurs peuvent utiliser. La désactivation d’un outil conserve leurs préférences. Rechargez les éditeurs déjà ouverts pour appliquer les changements."
+
+
+#: includes/Modules.php
+msgid "Choose a recent document to explore the controls. The guide will never publish or change the page content."
+msgstr "Choisissez un document récent pour découvrir les commandes. La visite guidée ne publiera ni ne modifiera jamais le contenu de la page."
+
+
+#: includes/Modules.php
+msgid "No editable Elementor document was found. Open a page with Elementor, then return here to start a tour."
+msgstr "Aucun document Elementor modifiable n’a été trouvé. Ouvrez une page avec Elementor, puis revenez ici pour lancer une visite guidée."
+
+
+#: includes/Modules.php
+msgid "Review your browser, site and FEP settings. Check the report before sharing it with support. Your licence key is excluded."
+msgstr "Consultez les réglages de votre navigateur, du site et de FEP. Vérifiez le rapport avant de le transmettre à l’assistance. Votre clé de licence n’y figure pas."
+
+
+#: includes/Modules.php
+msgid "Removes only FEP keys from Elementor user preferences. Other Elementor settings stay intact."
+msgstr "Supprime uniquement les clés FEP des préférences utilisateur Elementor. Les autres réglages Elementor restent inchangés."
+
+
+#: includes/Modules.php
+msgid "Restore the default panel size and position. Your page and saved workspaces stay unchanged."
+msgstr "Restaure la taille et la position par défaut du panneau. Votre page et vos espaces de travail enregistrés restent inchangés."
+
+
+#: includes/Modules.php
+msgid "Make the panel fit your workflow. Take a quick tour of the controls in your editor."
+msgstr "Adaptez le panneau à votre façon de travailler. Découvrez rapidement les commandes de votre éditeur."
+
+
+#: includes/Modules.php
+msgid "Start with Client View. Choose the widgets your clients need, then try their editor before handing over the site."
+msgstr "Commencez par la Vue client. Choisissez les widgets dont vos clients ont besoin, puis testez leur éditeur avant de leur remettre le site."
+
+
+#: includes/Modules.php
+msgid "Save your favourite layouts, curate the widget list and preview your work on another screen."
+msgstr "Enregistrez vos mises en page préférées, organisez la liste des widgets et prévisualisez votre travail sur un autre écran."
+
+
+#: includes/Modules.php
+msgid "Use the arrow on the panel header to fold the panel. Click the title to expand it again."
+msgstr "Utilisez la flèche dans l’en-tête du panneau pour le replier. Cliquez sur son titre pour le déployer à nouveau."
+
+
+#: includes/Modules.php
+msgid "Move the panel to either edge to dock it. To start over, choose Tools → Reset in the FEP menu."
+msgstr "Déplacez le panneau vers l’un des bords pour l’ancrer. Pour recommencer, choisissez Outils → Réinitialiser dans le menu FEP."
+
+
+#: includes/Modules.php
+msgid "Use the Focus button in the top toolbar to switch in and out quickly. Press Escape to return to the editor."
+msgstr "Utilisez le bouton Concentration dans la barre supérieure pour activer ou quitter rapidement ce mode. Appuyez sur Échap pour revenir à l’éditeur."
+
+
+#: includes/Modules.php
+msgid "Use the button beside the search field to fold all categories or open them again."
+msgstr "Utilisez le bouton à côté du champ de recherche pour replier toutes les catégories ou les ouvrir à nouveau."
+
+
+#: includes/Modules.php
+msgid "Switch between light and dark in Elementor. Your accent works with either theme."
+msgstr "Basculez entre les modes clair et sombre dans Elementor. Votre couleur d’accentuation fonctionne avec les deux thèmes."
+
+
+#: includes/Modules.php
+msgid "Select a breakpoint in Elementor, then try the visibility options. They affect the editor only."
+msgstr "Sélectionnez un point de rupture dans Elementor, puis essayez les options de visibilité. Elles n’affectent que l’éditeur."
+
+
+#: includes/Modules.php
+msgid "Open FEP preferences to select a new tab or the current one. A failed save keeps the editor open."
+msgstr "Ouvrez les préférences FEP pour choisir un nouvel onglet ou l’onglet actuel. Si l’enregistrement échoue, l’éditeur reste ouvert."
+
+
+#: includes/Modules.php
+msgid "Drag the title to a top corner to dock the panel. Focus the title and press Enter to detach it. Press Esc to cancel a drag."
+msgstr "Faites glisser le titre vers un coin supérieur pour ancrer le panneau. Placez le focus sur le titre et appuyez sur Entrée pour le détacher. Appuyez sur Échap pour annuler le déplacement."
+
+
+#: includes/Modules.php
+msgid "Use the button next to search to open or close all groups. Drag a heading or press Alt + Up or Down to move it."
+msgstr "Utilisez le bouton à côté de la recherche pour ouvrir ou fermer tous les groupes. Faites glisser un titre ou utilisez Alt + Haut ou Bas pour le déplacer."
+
+
+#: includes/Modules.php
+msgid "Move the panel to the right to preview the page from right to left. Move it back to restore the original direction."
+msgstr "Déplacez le panneau vers la droite pour prévisualiser la page de droite à gauche. Ramenez-le à sa place pour rétablir le sens d’origine."
+
+
+#: includes/Modules.php
+msgid "Save the current document before leaving. Drafts remain drafts. If saving fails, the editor stays open."
+msgstr "Enregistrez le document actuel avant de quitter. Les brouillons restent des brouillons. Si l’enregistrement échoue, l’éditeur reste ouvert."
+
+
+#: includes/Modules.php
+msgid "Choose how to display elements hidden on the current device. These options only affect the editor preview."
+msgstr "Choisissez l’affichage des éléments masqués sur l’appareil actuel. Ces options n’affectent que l’aperçu de l’éditeur."
+
+
+#: includes/Modules.php
+msgid "Completely hides elements that are set to hide in the current responsive mode."
+msgstr "Masque complètement les éléments configurés pour être masqués dans le mode adaptatif actuel."
+
+
+#: includes/Modules.php
+msgid "Select elements inside hidden sections and containers directly on the canvas."
+msgstr "Sélectionnez directement sur le canevas les éléments situés dans les sections et conteneurs masqués."
+
+
+#: includes/Modules.php
+msgid "Link inspector"
+msgstr "Inspecteur des liens"
+
+
+#: includes/Modules.php
+msgid "Review links and missing destinations on the current page."
+msgstr "Vérifiez les liens et les destinations manquantes sur la page actuelle."
+
+
+#: includes/Modules.php
+msgid "Open the inspector from the FEP Tools menu to review links and select their widgets."
+msgstr "Ouvrez l’inspecteur depuis le menu Outils FEP pour examiner les liens et sélectionner les widgets correspondants."
+
+
+#: includes/Modules.php
+msgid "Refresh"
+msgstr "Actualiser"
+
+
+#: includes/Modules.php
+msgid "Scanning the page…"
+msgstr "Analyse de la page…"
+
+
+#: includes/Modules.php
+msgid "links found"
+msgstr "liens trouvés"
+
+
+#: includes/Modules.php
+msgid "issues"
+msgstr "problèmes"
+
+
+#: includes/Modules.php
+msgid "repeated destinations"
+msgstr "destinations répétées"
+
+
+#: includes/Modules.php
+msgid "Missing destination"
+msgstr "Destination manquante"
+
+
+#: includes/Modules.php
+msgid "Missing anchor"
+msgstr "Ancre inexistante"
+
+
+#: includes/Modules.php
+msgid "Repeated destination"
+msgstr "Destination répétée"
+
+
+#: includes/Modules.php
+msgid "External link"
+msgstr "Lien externe"
+
+
+#: includes/Modules.php
+msgid "Page anchor"
+msgstr "Ancre de page"
+
+
+#: includes/Modules.php
+msgid "Link detected"
+msgstr "Lien détecté"
+
+
+#: includes/Modules.php
+msgid "No links detected on this page."
+msgstr "Aucun lien détecté sur cette page."
+
+
+#: includes/Modules.php
+msgid "No destination"
+msgstr "Aucune destination"
+
+
+#: includes/Modules.php
+msgid "Preview unavailable."
+msgstr "Aperçu indisponible."
+
+
+#: includes/Modules.php
+msgid "Unknown element"
+msgstr "Élément inconnu"
+
+
+#: includes/Modules.php
+msgid "Unlabelled link"
+msgstr "Lien sans intitulé"
+
+
+#: includes/Modules.php
+msgid "Unlabelled button"
+msgstr "Bouton sans intitulé"
