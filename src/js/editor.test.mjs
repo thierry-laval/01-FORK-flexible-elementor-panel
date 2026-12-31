@@ -470,7 +470,8 @@ test('link inspector detects empty links, missing anchors and repeated destinati
 
     const items = context.window.FEPLinkInspector.scan(preview);
     assert.equal(items.length, 5);
-    assert.equal(items.filter(item => item.duplicate).length, 2);
+    assert.equal(items.filter(item => item.duplicate).length, 0);
+    assert.equal(items.filter(item => item.sharedCount === 2).length, 2);
     assert.ok(items.some(item => item.issue === 'missing-anchor'));
     assert.ok(items.some(item => item.id === 'empty' && item.issue === 'empty'));
     assert.equal(items.filter(item => item.id === 'no-href').length, 1);
