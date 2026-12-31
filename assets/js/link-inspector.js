@@ -56,11 +56,13 @@
         doc.querySelectorAll('.elementor-widget a:not([href]), .elementor-widget [role="link"]:not([href])').forEach(node => {
             const widget = widgetFor(node);
             if (!widget) return;
+            const id = widget.getAttribute('data-id') || '';
             results.push({
-                id: widget.getAttribute('data-id') || '',
+                id,
                 label: text(node.getAttribute('aria-label') || node.textContent) || labels.noLabel || 'Lien sans intitulé',
                 href: '', kind: 'link', issue: 'empty', widgetLabel: widgetLabel(widget), widget
             });
+            linkedWidgets.add(id);
         });
         doc.querySelectorAll('.elementor-widget-button').forEach(buttonWidget => {
             const widget = widgetFor(buttonWidget);
