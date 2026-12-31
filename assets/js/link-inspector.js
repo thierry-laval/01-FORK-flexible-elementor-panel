@@ -4,6 +4,8 @@
     const labels = window.fepLinkInspector || {};
     let panel = null;
     let refreshFrame = 0;
+    let previewObserver = null;
+    let observedDocument = null;
     const text = value => String(value || '').replace(/\s+/g, ' ').trim();
     const decode = value => { try { return decodeURIComponent(value); } catch (_) { return value; } };
     const widgetFor = node => node.closest('.elementor-element[data-id]');
@@ -51,6 +53,15 @@
             }
             linkedWidgets.add(id);
         });
+        doc.querySelectorAll('.elementor-widget a:not([href]), .elementor-widget [role="link"]:not([href])').forEach(node => {
+            const widget = widgetFor(node);
+            if (!widget) return;
+            results.push({
+                id: widget.getAttribute('data-id') || '',
+                label: text(node.getAttribute('aria-label') || node.textContent) || labels.noLabel || 'Lien sans intitulé',
+                href: '', kind: 'link', issue: 'empty', widgetLabel: widgetLabel(widget), widget
+            });
+        });
         doc.querySelectorAll('.elementor-widget-button').forEach(buttonWidget => {
             const widget = widgetFor(buttonWidget);
             if (!widget) return;
@@ -84,12 +95,20 @@
         }
         item.widget?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
     }
-    function close() { panel?.remove(); panel = null; }
+    function close() { previewObserver?.disconnect(); previewObserver = null; observedDocument = null; panel?.remove(); panel = null; }
     function render() {
         if (!panel) return;
         const doc = document.getElementById('elementor-preview-iframe')?.contentDocument;
         const results = panel.querySelector('.fep-li-results');
         if (!doc?.body) { results.textContent = labels.previewUnavailable || 'Aperçu indisponible.'; return; }
+        if (observedDocument !== doc) {
+            previewObserver?.disconnect();
+            observedDocument = doc;
+            if (window.MutationObserver && doc.body) {
+                previewObserver = new MutationObserver(scheduleRender);
+                previewObserver.observe(doc.body, { childList: true, subtree: true, attributes: true, characterData: true });
+            }
+        }
         const items = scan(doc);
         panel.querySelector('.fep-li-summary').textContent =
             items.length + ' ' + (labels.linksFound || 'liens trouvés') + ' · ' +
