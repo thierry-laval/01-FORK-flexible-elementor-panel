@@ -476,3 +476,18 @@ test('link inspector detects empty links, missing anchors and repeated destinati
     assert.ok(items.some(item => item.id === 'empty' && item.issue === 'empty'));
     assert.equal(items.filter(item => item.id === 'no-href').length, 1);
 });
+
+
+test('link inspector ignores Elementor accordion controls but keeps links inside accordion content', () => {
+    const source = readFileSync(new URL('../../assets/js/link-inspector.js', import.meta.url), 'utf8');
+    const context = { window: { fepLinkInspector: {}, elementor: { on() {} }, addEventListener() {}, MutationObserver: function () {} }, document: {}, URL };
+    runInNewContext(source, context);
+    const parent = { getAttribute: key => key === 'data-id' ? 'accordion-widget' : key === 'data-widget_type' ? 'accordion.default' : null, querySelector: () => null };
+    const trigger = { closest: selector => selector.includes('.elementor-accordion-title') ? trigger : parent, getAttribute: key => key === 'href' ? '#' : key === 'aria-controls' ? 'panel-1' : null, textContent: 'Titre de l’accordéon', querySelector: () => null };
+    const contentLink = { closest: () => parent, getAttribute: key => key === 'href' ? 'https://example.com/details' : null, textContent: 'En savoir plus', querySelector: () => null };
+    const preview = { location: { href: 'https://site.test/page', origin: 'https://site.test' }, querySelectorAll: selector => selector === 'a[href]' ? [trigger, contentLink] : [], getElementById: () => null };
+    const items = context.window.FEPLinkInspector.scan(preview);
+    assert.equal(items.length, 1);
+    assert.equal(items[0].label, 'En savoir plus');
+    assert.equal(items[0].href, 'https://example.com/details');
+});
