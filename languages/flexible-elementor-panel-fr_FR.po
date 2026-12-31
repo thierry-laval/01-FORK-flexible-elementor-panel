@@ -91,7 +91,7 @@ msgstr "Terminé"
 
 #: includes/Admin/Page.php:98
 msgid "Panel position and size were reset in this browser."
-msgstr ""
+msgstr "La position et la taille du panneau ont été réinitialisées dans ce navigateur."
 "La position et la taille du panneau ont été réinitialisées dans ce "
 "navigateur."
 
@@ -424,7 +424,7 @@ msgstr "Réinitialiser la disposition du panneau"
 
 #: includes/Admin/Page.php:675
 msgid "Clears position and size from this browser’s local storage only."
-msgstr ""
+msgstr "Efface uniquement la position et la taille enregistrées dans le stockage local de ce navigateur."
 "Efface uniquement la position et la taille du stockage local de ce "
 "navigateur."
 
@@ -680,7 +680,7 @@ msgstr "Déplacement et dimensions"
 
 #: includes/Modules.php:19
 msgid "Drag the title bar to float the panel. Drag a corner to resize it."
-msgstr ""
+msgstr "Faites glisser la barre de titre pour détacher le panneau. Faites glisser un coin pour le redimensionner."
 "Faites glisser la barre de titre pour déplacer le panneau, ou un angle pour "
 "le redimensionner."
 
@@ -694,7 +694,7 @@ msgstr ""
 
 #: includes/Modules.php:25
 msgid "Hide the panel and Structure to see the full canvas."
-msgstr ""
+msgstr "Masquez le panneau et la Structure pour afficher l’ensemble du canevas."
 "Masquez le panneau et la fenêtre Structure pour voir la page en pleine "
 "largeur."
 
@@ -728,7 +728,7 @@ msgstr "Apparence"
 
 #: includes/Modules.php:37
 msgid "Choose an accent and a compact widget grid in your preferences."
-msgstr ""
+msgstr "Choisissez une couleur d’accentuation et une grille compacte de widgets dans vos préférences."
 "Choisissez une couleur d’accent et une grille compacte dans les préférences."
 
 #: includes/Modules.php:38
@@ -745,7 +745,7 @@ msgstr "Édition responsive"
 
 #: includes/Modules.php:43
 msgid "Control how hidden elements look in each device preview."
-msgstr ""
+msgstr "Choisissez l’apparence des éléments masqués dans l’aperçu de chaque appareil."
 "Choisissez comment afficher les éléments masqués dans l’aperçu de chaque "
 "appareil."
 
@@ -763,7 +763,7 @@ msgstr "Sortie et enregistrement"
 
 #: includes/Modules.php:49
 msgid "Choose a destination and whether to save before leaving."
-msgstr ""
+msgstr "Choisissez une destination et indiquez si le document doit être enregistré avant de quitter."
 "Choisissez une destination et indiquez si vous souhaitez enregistrer avant "
 "de quitter."
 
@@ -787,7 +787,7 @@ msgstr "Visitez la page des réglages pour apprendre à le configurer."
 
 #: includes/Notices.php:38
 msgid "FEP settings have been migrated to Elementor User Preferences."
-msgstr ""
+msgstr "Les réglages FEP ont été déplacés dans les préférences utilisateur d’Elementor."
 "Les réglages FEP ont été migrés vers les Préférences utilisateur Elementor."
 
 #. translators: 1: plugin name, 2: Elementor
@@ -865,7 +865,7 @@ msgstr "Thème de l’éditeur"
 
 #: includes/Settings/Controls.php:75
 msgid "Change accent colors. Elementor keeps your light or dark theme."
-msgstr ""
+msgstr "Modifiez les couleurs d’accentuation. Elementor conserve votre thème clair ou sombre."
 "Modifiez les couleurs d’accentuation en conservant le thème clair ou sombre "
 "d’Elementor."
 
@@ -895,7 +895,7 @@ msgstr "Inverser la barre de défilement"
 
 #: includes/Settings/Controls.php:99
 msgid "When the panel is on the right, move its scrollbar to the left."
-msgstr ""
+msgstr "Lorsque le panneau est à droite, déplacez sa barre de défilement à gauche."
 "Quand le panneau se trouve à droite, placez sa barre de défilement à gauche."
 
 #: includes/Settings/Controls.php:107
@@ -1007,7 +1007,7 @@ msgstr "Indicateur responsive alternatif"
 
 #: includes/Settings/Controls.php:208
 msgid "Highlight hidden elements with coloured handles and a dashed outline."
-msgstr ""
+msgstr "Mettez en évidence les éléments masqués avec des poignées colorées et un contour en pointillés."
 "Repérez les éléments masqués grâce aux poignées colorées et au contour en "
 "pointillés."
 
