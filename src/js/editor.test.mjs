@@ -409,3 +409,68 @@ test('Focus enters Elementor preview and respects native panel reopening', () =>
     assert.equal(mode, 'preview');
     assert.equal(focus.active(), false);
 });
+
+
+test('link inspector detects empty links, missing anchors and repeated destinations', () => {
+    const source = readFileSync(new URL('../../assets/js/link-inspector.js', import.meta.url), 'utf8');
+    const context = {
+        window: {
+            fepLinkInspector: {},
+            elementor: { on() {} },
+            addEventListener() {},
+            MutationObserver: function () {},
+        },
+        document: {},
+    };
+    runInNewContext(source, context);
+
+    function widget(id, type = 'elementor-widget-button') {
+        const attrs = { 'data-id': id, 'data-widget_type': type + '.default' };
+        return { getAttribute: key => attrs[key] || null, querySelector: () => null };
+    }
+    function anchor(id, href, label) {
+        const parent = widget(id);
+        const attrs = { href };
+        return {
+            closest: () => parent,
+            getAttribute: key => attrs[key] ?? null,
+            textContent: label,
+            querySelector: () => null,
+        };
+    }
+
+    const first = anchor('first', 'https://example.com', 'First');
+    const second = anchor('second', 'https://example.com', 'Second');
+    const missingAnchor = anchor('anchor', '#missing-section', 'Missing section');
+    const emptyHref = anchor('empty', '', 'Empty link');
+    const noHrefWidget = widget('no-href');
+    const noHrefAnchor = {
+        closest: () => noHrefWidget,
+        getAttribute: () => null,
+        textContent: 'No href',
+        querySelector: () => null,
+    };
+    const buttonWithoutLink = {
+        closest: () => noHrefWidget,
+        querySelector: selector => selector === '.elementor-button'
+            ? { getAttribute: () => '', textContent: 'Button without link' }
+            : null,
+    };
+    const preview = {
+        location: { href: 'https://site.test/page', origin: 'https://site.test' },
+        querySelectorAll: selector => {
+            if (selector === 'a[href]') return [first, second, missingAnchor, emptyHref];
+            if (selector === '.elementor-widget a:not([href]), .elementor-widget [role="link"]:not([href])') return [noHrefAnchor];
+            if (selector === '.elementor-widget-button') return [buttonWithoutLink];
+            return [];
+        },
+        getElementById: () => null,
+    };
+
+    const items = context.window.FEPLinkInspector.scan(preview);
+    assert.equal(items.length, 5);
+    assert.equal(items.filter(item => item.duplicate).length, 2);
+    assert.ok(items.some(item => item.issue === 'missing-anchor'));
+    assert.ok(items.some(item => item.id === 'empty' && item.issue === 'empty'));
+    assert.equal(items.filter(item => item.id === 'no-href').length, 1);
+});
