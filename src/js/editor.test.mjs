@@ -421,6 +421,7 @@ test('link inspector detects empty links, missing anchors and repeated destinati
             MutationObserver: function () {},
         },
         document: {},
+        URL,
     };
     runInNewContext(source, context);
 
