@@ -908,102 +908,83 @@ msgstr ""
 msgid "Highlight hidden elements with coloured handles and a dashed outline."
 msgstr ""
 
-
-#: includes/Assets.php
+#: includes/Modules.php
 msgid "Link inspector"
 msgstr ""
 
-
-#: includes/Assets.php
+#: includes/Modules.php
 msgid "Review links and missing destinations on the current page."
 msgstr ""
 
-
-#: includes/Assets.php
+#: includes/Modules.php
 msgid "Open the inspector from the FEP Tools menu to review links and select their widgets."
 msgstr ""
-
 
 #: includes/Assets.php
 msgid "Refresh"
 msgstr ""
 
-
 #: includes/Assets.php
 msgid "Scanning the page…"
 msgstr ""
-
 
 #: includes/Assets.php
 msgid "links found"
 msgstr ""
 
-
 #: includes/Assets.php
 msgid "issues"
 msgstr ""
-
 
 #: includes/Assets.php
 msgid "repeated destinations"
 msgstr ""
 
-
 #: includes/Assets.php
 msgid "Missing destination"
 msgstr ""
-
 
 #: includes/Assets.php
 msgid "Missing anchor"
 msgstr ""
 
-
 #: includes/Assets.php
 msgid "Repeated destination"
 msgstr ""
-
 
 #: includes/Assets.php
 msgid "External link"
 msgstr ""
 
-
 #: includes/Assets.php
 msgid "Page anchor"
 msgstr ""
-
 
 #: includes/Assets.php
 msgid "Link detected"
 msgstr ""
 
-
 #: includes/Assets.php
 msgid "No links detected on this page."
 msgstr ""
-
 
 #: includes/Assets.php
 msgid "No destination"
 msgstr ""
 
-
 #: includes/Assets.php
 msgid "Preview unavailable."
 msgstr ""
-
 
 #: includes/Assets.php
 msgid "Unknown element"
 msgstr ""
 
-
 #: includes/Assets.php
 msgid "Unlabelled link"
 msgstr ""
 
-
 #: includes/Assets.php
 msgid "Unlabelled button"
 msgstr ""
+
