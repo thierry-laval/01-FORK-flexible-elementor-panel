@@ -21,6 +21,14 @@
         const content = text(button?.getAttribute('aria-label') || button?.textContent || image?.getAttribute('alt'));
         return type.split('.')[0] + (content ? ' — ' + content.slice(0, 64) : '');
     }
+    function isNonNavigationControl(anchor) {
+        const widget = widgetFor(anchor);
+        const type = (widget?.getAttribute('data-widget_type') || '').toLowerCase();
+        const href = text(anchor.getAttribute('href'));
+        // Ultimate Addons image accordion uses its "En voir plus" control to open
+        // the item/template, not to navigate to a destination.
+        return type === 'ucaddon_image_accodion' && (!href || /^javascript:void\\(0\\);?$/i.test(href));
+    }
     function isDisclosureTrigger(anchor) {
         if (anchor.closest('.elementor-accordion-title, .elementor-tab-title, .elementor-toggle-title, .e-n-accordion-item-title')) return true;
         const role = (anchor.getAttribute('role') || '').toLowerCase();
@@ -47,7 +55,7 @@
         const destinations = new Map();
         const linkedWidgets = new Set();
         doc.querySelectorAll('a[href]').forEach(anchor => {
-            if (isDisclosureTrigger(anchor)) return;
+            if (isDisclosureTrigger(anchor) || isNonNavigationControl(anchor)) return;
             const widget = widgetFor(anchor);
             if (!widget) return;
             const id = widget.getAttribute('data-id') || '';
@@ -80,6 +88,7 @@
             linkedWidgets.add(id);
         });
         doc.querySelectorAll('.elementor-widget a:not([href]), .elementor-widget [role="link"]:not([href])').forEach(node => {
+            if (isNonNavigationControl(node)) return;
             const widget = widgetFor(node);
             if (!widget) return;
             const id = widget.getAttribute('data-id') || '';
