@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T07:40:46+00:00\n"
+"POT-Creation-Date: 2026-12-31T13:10:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexible-elementor-panel\n"
@@ -906,4 +906,104 @@ msgstr ""
 
 #: includes/Settings/Controls.php:208
 msgid "Highlight hidden elements with coloured handles and a dashed outline."
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Link inspector"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Review links and missing destinations on the current page."
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Open the inspector from the FEP Tools menu to review links and select their widgets."
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Refresh"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Scanning the page…"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "links found"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "issues"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "repeated destinations"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Missing destination"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Missing anchor"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Repeated destination"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "External link"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Page anchor"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Link detected"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "No links detected on this page."
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "No destination"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Preview unavailable."
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Unknown element"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Unlabelled link"
+msgstr ""
+
+
+#: includes/Assets.php
+msgid "Unlabelled button"
 msgstr ""
