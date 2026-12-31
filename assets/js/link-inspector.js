@@ -28,6 +28,18 @@
         const type = (widget?.getAttribute('data-widget_type') || '').toLowerCase();
         return role === 'button' && !!(controls || expanded) && /accordion|toggle|tabs?/.test(type);
     }
+    function widgetPath(widget) {
+        const elements = [];
+        let current = widget;
+        while (current?.matches?.('.elementor-element[data-id]')) {
+            const id = current.getAttribute('data-id') || '';
+            const rawType = current.getAttribute('data-widget_type') || current.getAttribute('data-element_type') || 'element';
+            const type = rawType.split('.')[0].replace(/^elementor-/, '');
+            elements.unshift(type + (id ? ' (ID ' + id + ')' : ''));
+            current = current.parentElement?.closest?.('.elementor-element[data-id]');
+        }
+        return elements.join('  ›  ') || (widgetLabel(widget) + (widget?.getAttribute('data-id') ? ' (ID ' + widget.getAttribute('data-id') + ')' : ''));
+    }
     function scan(doc) {
         const results = [];
         const destinations = new Map();
@@ -54,7 +66,7 @@
                         (/^https?:$/.test(parsed.protocol) ? 'external' : 'other');
                 } catch (_) { kind = 'other'; }
             }
-            const item = { id, label, href, kind, issue, widgetLabel: widgetLabel(widget), widget };
+            const item = { id, label, href, kind, issue, widgetLabel: widgetLabel(widget), widgetPath: widgetPath(widget), widget };
             results.push(item);
             if (href && !/^(mailto:|tel:|#)/i.test(href)) {
                 let key = href;
@@ -72,7 +84,7 @@
             results.push({
                 id,
                 label: text(node.getAttribute('aria-label') || node.textContent) || labels.noLabel || 'Lien sans intitulé',
-                href: '', kind: 'link', issue: 'empty', widgetLabel: widgetLabel(widget), widget
+                href: '', kind: 'link', issue: 'empty', widgetLabel: widgetLabel(widget), widgetPath: widgetPath(widget), widget
             });
             linkedWidgets.add(id);
         });
@@ -104,17 +116,87 @@
     }
     function selectWidget(item) {
         const container = window.elementor?.getContainer?.(item.id);
-        if (container && window.$e?.run) {
-            try { window.$e.run('document/elements/select', { container }); return; } catch (_) {}
-        }
-        if (item.widget) {
-            item.widget.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
-            item.widget.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: item.widget.ownerDocument.defaultView }));
-        }
+        if (!container || !window.$e?.run) return false;
+        try {
+            window.$e.run('document/elements/select', { container });
+            return true;
+        } catch (_) { return false; }
+    }
+    function highlightWidget(item) {
+        const widget = item.widget;
+        if (!widget) return false;
+        widget.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+        widget.classList.add('fep-li-highlight');
+        window.setTimeout(() => widget.classList.remove('fep-li-highlight'), 2200);
+        return true;
     }
     function close() { previewObserver?.disconnect(); previewObserver = null; observedDocument = null; panel?.remove(); panel = null; }
     function makeButton(label, className, handler) { const button = document.createElement('button'); button.type = 'button'; button.className = className; button.textContent = label; button.addEventListener('click', handler); return button; }
-    function createItem(item) { const info = status(item), row = document.createElement('button'); row.type = 'button'; row.className = 'fep-li-item'; const name = document.createElement('span'); name.className = 'fep-li-name'; name.textContent = item.label; const destination = document.createElement('span'); destination.className = 'fep-li-destination'; destination.textContent = item.href || labels.noDestination || 'Aucune destination'; const badge = document.createElement('span'); badge.className = 'fep-li-status ' + info[1]; badge.textContent = info[0]; const source = document.createElement('span'); source.className = 'fep-li-widget'; source.textContent = item.widgetLabel; row.append(name, destination, badge, source); row.addEventListener('click', () => selectWidget(item)); return row; }
+    function createItem(item) {
+        const info = status(item);
+        const card = document.createElement('article');
+        card.className = 'fep-li-card';
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'fep-li-item';
+        row.setAttribute('aria-expanded', 'false');
+        const name = document.createElement('span');
+        name.className = 'fep-li-name';
+        name.textContent = item.label;
+        const destination = document.createElement('span');
+        destination.className = 'fep-li-destination';
+        destination.textContent = item.href || labels.noDestination || 'Aucune destination';
+        const badge = document.createElement('span');
+        badge.className = 'fep-li-status ' + info[1];
+        badge.textContent = info[0];
+        const source = document.createElement('span');
+        source.className = 'fep-li-widget';
+        source.textContent = (labels.widget || 'Widget') + ' : ' + item.widgetLabel;
+        const hint = document.createElement('span');
+        hint.className = 'fep-li-open-hint';
+        hint.textContent = labels.openDetails || 'Cliquez pour afficher où se trouve cet élément et les actions disponibles.';
+        row.append(name, destination, badge, source, hint);
+        const details = document.createElement('div');
+        details.className = 'fep-li-details';
+        details.hidden = true;
+        const locationTitle = document.createElement('strong');
+        locationTitle.textContent = labels.location || 'Emplacement dans la structure Elementor';
+        const location = document.createElement('p');
+        location.textContent = item.widgetPath || item.widgetLabel;
+        const destinationTitle = document.createElement('strong');
+        destinationTitle.textContent = labels.destination || 'Destination exacte';
+        const exactDestination = document.createElement('p');
+        exactDestination.className = 'fep-li-exact-destination';
+        exactDestination.textContent = item.href || labels.noDestination || 'Aucune destination';
+        const actions = document.createElement('div');
+        actions.className = 'fep-li-actions';
+        const locate = makeButton(labels.locate || 'Repérer dans l’aperçu', 'fep-li-action', () => {
+            const found = highlightWidget(item);
+            feedback.textContent = found ? (labels.highlighted || 'Élément repéré dans l’aperçu.') : (labels.cannotLocate || 'Impossible de repérer cet élément dans l’aperçu.');
+        });
+        const select = makeButton(labels.select || 'Sélectionner dans Elementor', 'fep-li-action', () => {
+            const selected = selectWidget(item);
+            feedback.textContent = selected ? (labels.selected || 'Demande de sélection envoyée à Elementor.') : (labels.selectUnavailable || 'La sélection directe n’est pas disponible pour cet élément. Utilisez « Repérer dans l’aperçu ».');
+        });
+        actions.append(locate, select);
+        if (item.href && /^(https?:|mailto:|tel:)/i.test(item.href)) {
+            const open = makeButton(labels.openDestination || 'Ouvrir la destination', 'fep-li-action fep-li-action-secondary', () => {
+                window.open(item.href, '_blank', 'noopener,noreferrer');
+            });
+            actions.append(open);
+        }
+        const feedback = document.createElement('p');
+        feedback.className = 'fep-li-feedback';
+        details.append(locationTitle, location, destinationTitle, exactDestination, actions, feedback);
+        row.addEventListener('click', () => {
+            const expanded = !details.hidden;
+            details.hidden = expanded;
+            row.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+            hint.textContent = expanded ? (labels.openDetails || 'Cliquez pour afficher où se trouve cet élément et les actions disponibles.') : (labels.closeDetails || 'Détails affichés. Cliquez pour les masquer.');
+        });
+        card.append(row, details);
+        return card;
+    }
     function render() {
         if (!panel) return;
         const doc = document.getElementById('elementor-preview-iframe')?.contentDocument;
@@ -136,7 +218,7 @@
         panel.querySelectorAll('[data-fep-li-filter]').forEach(button => { const selected = button.dataset.fepLiFilter === activeFilter; button.classList.toggle('is-active', selected); button.setAttribute('aria-pressed', selected ? 'true' : 'false'); });
         results.replaceChildren(); const term = searchTerm.toLocaleLowerCase();
         if (activeFilter === 'shared') { const shown = [...groups.entries()].filter(([href, group]) => !term || [href, ...group.map(item => item.label + ' ' + item.widgetLabel)].join(' ').toLocaleLowerCase().includes(term)); if (!shown.length) { results.textContent = labels.noShared || 'Aucune destination commune trouvée.'; return; } shown.forEach(([href, group]) => { const section = document.createElement('section'); section.className = 'fep-li-group'; const heading = document.createElement('strong'); heading.textContent = group.length + ' ' + (labels.uses || 'utilisations de cette destination'); const destination = document.createElement('p'); destination.className = 'fep-li-destination'; destination.textContent = href; section.append(heading, destination); group.forEach(item => section.append(createItem(item))); results.append(section); }); return; }
-        const visible = items.filter(item => (activeFilter !== 'issues' || !!item.issue) && (!term || [item.label, item.href, item.widgetLabel].join(' ').toLocaleLowerCase().includes(term)));
+        const visible = items.filter(item => (activeFilter !== 'issues' || !!item.issue) && (!term || [item.label, item.href, item.widgetLabel, item.widgetPath].join(' ').toLocaleLowerCase().includes(term)));
         if (!visible.length) { results.textContent = activeFilter === 'issues' ? (labels.noIssues || 'Aucune anomalie détectée. Les destinations communes ne sont pas des erreurs.') : (labels.noMatches || 'Aucun lien ne correspond à cette recherche.'); return; }
         visible.forEach(item => results.append(createItem(item)));
     }
