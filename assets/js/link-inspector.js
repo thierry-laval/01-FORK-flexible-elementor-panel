@@ -93,13 +93,6 @@
         return [labels.valid || 'Lien détecté', 'is-neutral'];
     }
     function selectWidget(item) {
-        if (/session (a|has) expir[ée]e?/i.test(document.body?.innerText || '')) {
-            const notice = document.createElement('p');
-            notice.className = 'fep-li-notice';
-            notice.textContent = labels.sessionExpired || 'Reconnectez-vous à WordPress puis rechargez Elementor pour sélectionner un widget.';
-            panel?.querySelector('.fep-li-results')?.prepend(notice);
-            return;
-        }
         const container = window.elementor?.getContainer?.(item.id);
         if (container && window.$e?.run) {
             try { window.$e.run('document/elements/select', { container }); return; } catch (_) {}
@@ -146,7 +139,7 @@
         const header = document.createElement('header');
         header.className = 'fep-li-header';
         const titleWrap = document.createElement('span'); titleWrap.className = 'fep-li-title';
-        const icon = document.createElement('span'); icon.className = 'dashicons dashicons-link'; icon.setAttribute('aria-hidden', 'true');
+        const icon = document.createElement('span'); icon.className = 'dashicons dashicons-admin-links'; icon.setAttribute('aria-hidden', 'true');
         const title = document.createElement('strong'); title.textContent = labels.title || 'Inspecteur des liens'; titleWrap.append(icon, title);
         const closeButton = document.createElement('button');
         closeButton.type = 'button';
