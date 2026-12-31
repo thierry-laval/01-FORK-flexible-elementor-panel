@@ -13,6 +13,12 @@ final class Modules
 	public static function catalog(): array
 	{
 		return apply_filters('fep/modules', [
+			'links' => [
+				'icon' => 'link', 'pro' => false,
+				'title' => __('Link inspector', 'flexible-elementor-panel'),
+				'summary' => __('Review links and missing destinations on the current page.', 'flexible-elementor-panel'),
+				'detail' => __('Open the inspector from the FEP Tools menu to review links and select their widgets.', 'flexible-elementor-panel'),
+			],
 			'panel' => [
 				'icon' => 'move', 'pro' => false,
 				'title' => __('Move and resize', 'flexible-elementor-panel'),
