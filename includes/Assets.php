@@ -12,7 +12,7 @@ if (! defined('ABSPATH')) {
 
 final class Assets
 {
-	private const ASSET_VERSION = FEP_VERSION . '.15';
+	private const ASSET_VERSION = FEP_VERSION . '.16';
 
 	public function register(): void
 	{
