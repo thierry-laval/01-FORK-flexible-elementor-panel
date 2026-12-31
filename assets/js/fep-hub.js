@@ -10,12 +10,12 @@
     const get = selector => document.querySelector(selector);
     const visible = el => el && el.isConnected && el.getClientRects().length && el.getBoundingClientRect().width;
     const proItems = () => Object.keys(modules).filter(id => modules[id].pro);
-    const hasTools = () => modules.panel || modules.focus;
+    const hasTools = () => modules.panel || modules.focus || modules.links;
     const trigger = () => visible(get('#fep-hub-button')) ? get('#fep-hub-button') : get('#fep-hub-fallback');
     const hasPanel = () => document.body && get('#elementor-panel');
     const icons = {
         workspaces:'eicon-layout-settings', widgets:'eicon-apps', shortcuts:'eicon-code',
-        tools:'eicon-tools',reset:'eicon-history',focus:'eicon-eye', client:'eicon-person', popout:'eicon-external-link-square',
+        tools:'eicon-tools',links:'eicon-editor-link',reset:'eicon-history',focus:'eicon-eye', client:'eicon-person', popout:'eicon-external-link-square',
         transfer:'eicon-exchange', sync:'eicon-sync', settings:'eicon-cogs', tours:'eicon-help-o'
     };
     function node(tag, name, content) {
@@ -186,6 +186,13 @@
             });
             item.setAttribute('aria-haspopup','dialog');
             describe(item,text.resetHelp);
+        }
+        if (modules.links) {
+            const item = row('links', modules.links.title || 'Inspect links', () => {
+                stop('paused', false);
+                window.FEPLinkInspector?.toggle();
+            });
+            describe(item, modules.links.detail || 'Review links and select their widgets.');
         }
         if (modules.focus) {
             const on = window.FEPFocus.active();
